@@ -1,0 +1,325 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * Javelin design tokens (spec §5): a calm technical field manual.
+ * Light: warm off-white paper and ink. Dark: deep warm graphite. One accent, javelin orange-red,
+ * used sparingly (current item, progress, focus, the principle callout). Hairline rules instead of
+ * boxes and shadows. Every colour a component uses comes from here; no hex in components.
+ * Text colours are checked for WCAG AA against every background they sit on.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f7f4ed;
+  --raised: #fcfaf5;
+  --sunken: #efeae0;
+  --ink: #1d1b17;
+  --ink-2: #3a362f;
+  --muted: #665f53;
+  --faint: #a39b8b; /* decorative only (bullets, dots), never text */
+  --rule: #e4ddcf;
+  --rule-strong: #cfc6b4;
+
+  --accent: #b53d25;
+  --accent-fg: #ffffff;
+  --accent-soft: #f7e4dd;
+  --accent-rule: #e7b8a9;
+
+  --ok: #2f6a35;
+  --ok-soft: #e3eedc;
+  --bad: #a3312a;
+  --bad-soft: #f6e0dc;
+
+  --principle: var(--accent);
+  --principle-soft: #f8ebe5;
+  --tip: #36693a;
+  --tip-soft: #ebf1e3;
+  --pitfall: #8f530a;
+  --pitfall-soft: #f6eddc;
+  --note: #475668;
+  --note-soft: #eceef0;
+
+  --code-bg: #f3efe6;
+  --code-bar: #ebe6db;
+  --code-hl: #ebe2cf;
+  --code-hl-bar: #c9a45c;
+  --code-gutter: #a39b8b;
+
+  --mark: #f5dc9b;
+  --mark-fg: #1d1b17;
+
+  /* Editor tokens: same palette as the "paper" Shiki theme in src/lib/highlight.ts. */
+  --tok-fg: #2a2722;
+  --tok-comment: #6b6457;
+  --tok-keyword: #1f3d8a;
+  --tok-string: #3b6a1e;
+  --tok-number: #9a4510;
+  --tok-annotation: #7f5600;
+  --tok-type: #0c5a66;
+  --tok-func: #7a3a14;
+  --tok-punct: #5a554b;
+  --code-active: rgb(235 226 207 / 0.45);
+  --code-selection: #e5d9c2;
+
+  --overlay: rgb(29 27 23 / 0.32);
+  --shadow-pop: 0 1px 0 rgb(29 27 23 / 0.04), 0 12px 32px -8px rgb(29 27 23 / 0.22), 0 2px 6px rgb(29 27 23 / 0.06);
+
+  --header-h: 3.5rem;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #151514;
+  --raised: #1c1c1a;
+  --sunken: #101010;
+  --ink: #ede9e0;
+  --ink-2: #cdc8bd;
+  --muted: #9f998c;
+  --faint: #5c5850;
+  --rule: #2a2926;
+  --rule-strong: #3b3935;
+
+  --accent: #f0805f;
+  --accent-fg: #151514;
+  --accent-soft: #33201a;
+  --accent-rule: #6b3526;
+
+  --ok: #8cc48a;
+  --ok-soft: #1c2a1c;
+  --bad: #f0877a;
+  --bad-soft: #321c19;
+
+  --principle-soft: #231a16;
+  --tip: #93c48c;
+  --tip-soft: #19221a;
+  --pitfall: #e2ae5c;
+  --pitfall-soft: #251f14;
+  --note: #a9b8ca;
+  --note-soft: #1b1e22;
+
+  --code-bg: #1a1a18;
+  --code-bar: #20201e;
+  --code-hl: #2a2720;
+  --code-hl-bar: #a8803a;
+  --code-gutter: #5c5850;
+
+  --mark: #5a4515;
+  --mark-fg: #f4efe4;
+
+  --tok-fg: #e4e0d6;
+  --tok-comment: #959083;
+  --tok-keyword: #93b4f2;
+  --tok-string: #a8cb86;
+  --tok-number: #eca26e;
+  --tok-annotation: #ddbb6a;
+  --tok-type: #79c6c8;
+  --tok-func: #e9c08f;
+  --tok-punct: #b3aea3;
+  --code-active: rgb(42 39 32 / 0.55);
+  --code-selection: #3a352b;
+
+  --overlay: rgb(0 0 0 / 0.55);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.04), 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-rule: var(--accent-rule);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-principle: var(--principle);
+  --color-principle-soft: var(--principle-soft);
+  --color-tip: var(--tip);
+  --color-tip-soft: var(--tip-soft);
+  --color-pitfall: var(--pitfall);
+  --color-pitfall-soft: var(--pitfall-soft);
+  --color-note: var(--note);
+  --color-note-soft: var(--note-soft);
+  --color-code: var(--code-bg);
+  --color-code-bar: var(--code-bar);
+  --color-overlay: var(--overlay);
+  --color-ring: var(--accent);
+
+  --font-sans: var(--f-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--f-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--f-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-pop: var(--shadow-pop);
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--rule);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-feature-settings: 'kern', 'liga', 'calt';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  mark {
+    background: var(--mark);
+    color: var(--mark-fg);
+    border-radius: 2px;
+    padding: 0 1px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  kbd {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+/* Inline markup inside prose. */
+@layer components {
+  .inline-code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    font-variant-ligatures: none;
+    background: var(--code-bg);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.08em 0.32em;
+    white-space: break-spaces;
+    overflow-wrap: anywhere;
+  }
+  .prose-link {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--accent-rule);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition:
+      text-decoration-color 120ms ease,
+      color 120ms ease;
+  }
+  .prose-link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+  .prose-link.is-pending {
+    color: var(--muted);
+    text-decoration-style: dotted;
+    text-decoration-color: var(--rule-strong);
+    cursor: help;
+  }
+
+  /* Highlighted code. Tokens carry both themes; the active one is picked here. */
+  .code-lines {
+    counter-reset: line;
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    tab-size: 4;
+  }
+  .code-line {
+    display: block;
+    min-height: 1lh;
+    padding-inline: 1rem 1.25rem;
+    border-left: 2px solid transparent;
+  }
+  .code-lines[data-numbers] .code-line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 1.6rem;
+    margin-right: 1rem;
+    margin-left: -0.25rem;
+    text-align: right;
+    color: var(--code-gutter);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .code-line[data-hl] {
+    background: var(--code-hl);
+    border-left-color: var(--code-hl-bar);
+  }
+  .code-line span {
+    color: var(--shiki-light, var(--ink));
+    font-style: var(--shiki-light-font-style, inherit);
+    font-weight: var(--shiki-light-font-weight, inherit);
+  }
+  .dark .code-line span {
+    color: var(--shiki-dark, var(--ink));
+    font-style: var(--shiki-dark-font-style, inherit);
+    font-weight: var(--shiki-dark-font-weight, inherit);
+  }
+
+  /* Scroll containers that hold code or tables: a quiet scrollbar that never widens the page. */
+  .scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Read aloud: the sentence being spoken (CSS Custom Highlight API, no DOM changes). */
+::highlight(listen-sentence) {
+  background-color: var(--mark);
+  color: var(--mark-fg);
+}
